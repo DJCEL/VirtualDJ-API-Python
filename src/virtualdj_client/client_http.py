@@ -35,7 +35,7 @@ class VirtualDJClientHttp:
             await self._client.aclose()
             self._client = None
     #------------------------------------------------------------------------------------
-    async def _send_vdj_request(self, vdjscript: str, is_query: bool = False) -> VdjResponse:
+    async def _send_vdj_request(self, vdjscript: str, is_query: bool = False, is_text : bool = False) -> VdjResponse:
         """ Send command via HTTP Network Control plugin """
 
         headers = {"Content-Type": "text/plain"}
@@ -48,7 +48,8 @@ class VirtualDJClientHttp:
         vdj_url_full = f"{vdj_url}?script={encoded_vdjscript}"
 
         #TODO: since VirtualDJ build 9735, &type="text" is available for querying text
-        #vdj_url_full_text = f"{vdj_url}?script={encoded_vdjscript}&type=’text’"
+        #if is_text:
+           #vdj_url_full = f"{vdj_url_full}&type=’text’"
 
        
         if self._client is None:
