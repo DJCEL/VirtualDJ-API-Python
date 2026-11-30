@@ -35,7 +35,7 @@ class VirtualDJClientHttp:
             await self._client.aclose()
             self._client = None
     #------------------------------------------------------------------------------------
-    async def _send_vdj_request(self, vdjscript: str, is_query: bool = False, is_text : bool = False) -> VdjResponse:
+    async def _send_vdj_request(self, vdjscript: str, is_query: bool = False, is_text: bool = False) -> VdjResponse:
         """ Send command via HTTP Network Control plugin """
 
         headers = {"Content-Type": "text/plain"}
