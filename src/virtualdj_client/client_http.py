@@ -104,12 +104,12 @@ class VirtualDJClientHttp:
             result = f"{response.text}"
             return VdjResponse(status=status, status_code=status_code, result=result)
     #------------------------------------------------------------------------------------
-    async def query(self, vdjscript: str) -> VdjResponse:
+    async def query(self, vdjscript: str, is_text: bool = False) -> VdjResponse:
         """ Query VirtualDJ with a vdjscript """
-        vdj_response = await self._send_vdj_request(vdjscript, is_query=True)
+        vdj_response = await self._send_vdj_request(vdjscript, is_query=True, is_text)
         return vdj_response
     #------------------------------------------------------------------------------------    
-    async def execute(self, vdjscript: str) -> VdjResponse:
+    async def execute(self, vdjscript: str, is_text: bool = False) -> VdjResponse:
         """ Send command to VirtualDJ with a vdjscript """
-        vdj_response = await self._send_vdj_request(vdjscript)
+        vdj_response = await self._send_vdj_request(vdjscript, is_query=False, is_text)
         return vdj_response
