@@ -1,7 +1,7 @@
 """ 
 VirtualDJ HTTP API client using the Network Control plugin 
 """
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 
 import httpx
 from typing import Literal
