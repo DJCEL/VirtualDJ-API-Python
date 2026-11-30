@@ -48,8 +48,8 @@ class VirtualDJClientHttp:
         vdj_url_full = f"{vdj_url}?script={encoded_vdjscript}"
 
         #TODO: since VirtualDJ build 9735:
-        #if is_text:
-           #vdj_url_full = f"{vdj_url_full}&type=’text’"
+        if is_text:
+           vdj_url_full = f"{vdj_url_full}&type=\"text\""
 
        
         if self._client is None:
