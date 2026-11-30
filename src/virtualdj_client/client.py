@@ -339,11 +339,11 @@ class VirtualDJClient():
     #------------------------------------------------------------------------------------
     #  VirtualDJ Get/Send
     #------------------------------------------------------------------------------------
-    async def get_async(self, vdjscript: str) -> str:
+    async def get_async(self, vdjscript: str, is_text: bool = False) -> str:
         """ 
         Query VirtualDJ with a vdjscript 
         """
-        vdj_response = await self.vdj_client_http.query(vdjscript)
+        vdj_response = await self.vdj_client_http.query(vdjscript, is_text)
         status = vdj_response.status
         status_code = vdj_response.status_code
         result = vdj_response.result
@@ -355,9 +355,9 @@ class VirtualDJClient():
             self.vdj_client_log.save_client_log(msg=strMsgLog,parent_name=__name__,level="ERROR")
             return result           
     #------------------------------------------------------------------------------------
-    async def send_async(self, vdjscript: str) -> bool:
+    async def send_async(self, vdjscript: str, is_text: bool = False) -> bool:
         """ Execute a vdjscript and return status """
-        vdj_response = await self.vdj_client_http.execute(vdjscript)
+        vdj_response = await self.vdj_client_http.execute(vdjscript, is_text)
         status = vdj_response.status
         status_code = vdj_response.status_code
         result = vdj_response.result
