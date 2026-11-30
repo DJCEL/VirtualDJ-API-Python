@@ -47,7 +47,7 @@ class VirtualDJClientHttp:
         encoded_vdjscript = encodeURI(vdjscript)
         vdj_url_full = f"{vdj_url}?script={encoded_vdjscript}"
 
-        #TODO: since VirtualDJ build 9735:
+        #since VirtualDJ build 9735:
         if is_text:
            vdj_url_full = f"{vdj_url_full}&type=\"text\""
 
